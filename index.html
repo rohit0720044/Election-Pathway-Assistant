@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Election Pathway Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive civic guide</p>
+          <h1 id="page-title">Election Pathway Assistant</h1>
+          <p>
+            Follow the major steps of an election from registration through certified
+            results, with plain-language explanations and quick answers.
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="Election progress snapshot">
+          <div class="progress-ring" aria-hidden="true">
+            <span id="progressValue">1</span>
+          </div>
+          <div>
+            <p class="panel-label">Current step</p>
+            <h2 id="currentStepTitle">Register and verify eligibility</h2>
+            <p id="currentStepSummary">
+              Confirm who can vote, how registration works, and where official
+              deadlines are published.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Timeline controls">
+        <div>
+          <label for="jurisdiction">Guide type</label>
+          <select id="jurisdiction">
+            <option value="general">General election process</option>
+            <option value="us">United States federal elections</option>
+            <option value="india">India parliamentary/state elections</option>
+          </select>
+        </div>
+        <div class="search-wrap">
+          <label for="search">Find a topic</label>
+          <input id="search" type="search" placeholder="Try registration, recount, polling..." />
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="timeline" aria-label="Election process timeline">
+          <ol id="timelineList"></ol>
+        </aside>
+
+        <section class="detail-card" aria-live="polite">
+          <p class="step-kicker" id="stepKicker">Step 1 of 8</p>
+          <h2 id="stepTitle">Register and verify eligibility</h2>
+          <p id="stepBody"></p>
+
+          <div class="detail-grid">
+            <div>
+              <h3>What happens</h3>
+              <ul id="whatHappens"></ul>
+            </div>
+            <div>
+              <h3>Watch for</h3>
+              <ul id="watchFor"></ul>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button id="prevBtn" type="button" class="ghost">Previous</button>
+            <button id="nextBtn" type="button">Next step</button>
+          </div>
+        </section>
+
+        <section class="assistant-card" aria-labelledby="assistant-title">
+          <div class="assistant-head">
+            <div>
+              <p class="step-kicker">Ask the assistant</p>
+              <h2 id="assistant-title">Get a simple explanation</h2>
+            </div>
+            <button id="clearChat" type="button" class="icon-button" aria-label="Clear chat">Clear</button>
+          </div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <input
+              id="chatInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Ask: Why do results change after election night?"
+            />
+            <button type="submit">Ask</button>
+          </form>
+          <div class="prompt-chips" aria-label="Example questions">
+            <button type="button" data-question="What happens before polling day?">Before polling</button>
+            <button type="button" data-question="Why are results unofficial at first?">Unofficial results</button>
+            <button type="button" data-question="What is certification?">Certification</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="learning-tools">
+        <article class="mini-card">
+          <h2>Your readiness checklist</h2>
+          <label><input type="checkbox" /> I know where official deadlines are posted.</label>
+          <label><input type="checkbox" /> I know whether I can vote early, by mail, or in person.</label>
+          <label><input type="checkbox" /> I understand why final results can take time.</label>
+        </article>
+        <article class="mini-card quiz-card">
+          <h2>Quick check</h2>
+          <p id="quizQuestion"></p>
+          <div id="quizOptions" class="quiz-options"></div>
+          <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+        </article>
+        <article class="mini-card sources">
+          <h2>Official sources</h2>
+          <a href="https://www.eac.gov/voters/voter-faqs" target="_blank" rel="noreferrer">U.S. Election Assistance Commission voter FAQs</a>
+          <a href="https://www.eac.gov/election-officials/election-results-canvass-and-certification" target="_blank" rel="noreferrer">EAC results, canvass, and certification</a>
+          <a href="https://www.usa.gov/presidential-election-process" target="_blank" rel="noreferrer">USAGov presidential election process</a>
+          <a href="https://www.eci.gov.in/mcc" target="_blank" rel="noreferrer">Election Commission of India Model Code of Conduct</a>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
